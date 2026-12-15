@@ -1,0 +1,37 @@
+site:
+  name: "Petra"                       # identifies the case; runs go to runs/<name>/<run_name>/
+  title: "Petra, Jordan: ERT line 1"
+  run_name: "run_001"                 # processing variant (change lambda, error, ... -> new run_name)
+  description: "Short geological / survey context shown on the web page."
+  data_file: "data/raw/Petra/line1.dat"
+  data_format: "res2dinv"             # res2dinv | syscal | pg (any format pg.load / ert.load understands)
+
+error_model:
+  relative_pct: 3.0                   # relative error of the apparent resistivity (%)
+  absolute_u_V: 1.0e-4                # absolute voltage error (V)
+
+qc:
+  rhoa_min: 0.0                       # drop data with rhoa <= this (negative / zero rhoa)
+  rhoa_max: null                      # optional upper cut (ohm.m)
+  max_error_pct: null                 # optional: drop data whose estimated error exceeds this
+
+inversion:
+  lam: 20                             # regularisation strength (higher = smoother model)
+  robust_data: false                  # L1 data weighting (outliers)
+  blocky_model: false                 # L1 model norm (sharper contrasts)
+  z_weight: 1.0                       # <1 favours horizontal layering, >1 vertical structures
+  max_iter: 10
+  para_dx: 0.5                        # parameter cell width as fraction of electrode spacing
+  para_max_cell_size: null            # optional m^2 limit
+  para_depth: null                    # optional max model depth (m); null = automatic
+  quality: 34                         # mesh quality (angle)
+
+reference:                            # Res2DInv result to compare with (optional: set to null to skip)
+  model_xyz: "data/reference/Petra/line1_res2dinv.xyz"   # text export with columns: x, z, resistivity
+  z_is_depth: true                    # true: z positive down (depth); false: z is elevation
+  rms_pct: null                       # RMS reported by Res2DInv, for the page
+
+plot:
+  cmap: "Spectral_r"
+  vmin: null                          # ohm.m; null = automatic from data percentiles
+  vmax: null

@@ -1,0 +1,6 @@
+pygimli>=1.5       # needs Python 3.10-3.13 (pgcore has no wheel for 3.14+)
+pyyaml>=6.0
+numpy>=1.26
+scipy>=1.13
+pandas>=2.0
+matplotlib>=3.7
